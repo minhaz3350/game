@@ -1,0 +1,30 @@
+{
+  "users": {
+    "0x1df5d9635bc96b572d3c43017fb1c8f0c23f6a6e": {
+      "wallet": "0x1df5d9635bc96b572d3c43017fb1c8f0c23f6a6e",
+      "referralCode": "AGEC5CFF32",
+      "referredByCode": null,
+      "referredByWallet": null,
+      "totalEarnedAg": 41.3,
+      "sessionEarnedAg": 41.3,
+      "pendingClaimAg": 41.3,
+      "referralBonusAg": 0,
+      "totalReferrals": 0,
+      "lastClaimId": null,
+      "lastClaimAt": null,
+      "createdAt": "2026-04-05T09:33:09.829Z",
+      "updatedAt": "2026-04-05T09:34:37.108Z"
+    }
+  },
+  "referralCodes": {
+    "AGEC5CFF32": "0x1df5d9635bc96b572d3c43017fb1c8f0c23f6a6e"
+  },
+  "referralVisits": {},
+  "claims": [],
+  "sessions": {
+    "bb61909b-53f9-415c-a4f0-e0cb69ea39ab": {
+      "wallet": null,
+      "lastSeenMs": 1775381709177
+    }
+  }
+}

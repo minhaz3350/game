@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG GAME | Play, Earn, Refer</title>
+    <meta name="description" content="AG GAME real-time play-to-earn dashboard with wallet connect and referral rewards.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient ambient-1" aria-hidden="true"></div>
+    <div class="ambient ambient-2" aria-hidden="true"></div>
+    <div class="ambient ambient-3" aria-hidden="true"></div>
+
+    <main class="app-shell">
+        <header class="topbar reveal">
+            <div class="brand-wrap">
+                <div class="brand-logo">AG</div>
+                <div>
+                    <p class="eyebrow">AG GAME ARENA</p>
+                    <h1>Play. Earn. Refer.</h1>
+                </div>
+            </div>
+            <button id="connectWalletBtn" class="btn btn-primary">Connect Wallet</button>
+        </header>
+
+        <section class="hero card reveal delay-1">
+            <p class="eyebrow">Modern Real-Time Mode</p>
+            <h2>Wallet-ready gameplay with second-by-second earning updates.</h2>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <p>Online Players</p>
+                    <strong id="onlinePlayers">0</strong>
+                </div>
+                <div class="hero-stat">
+                    <p>Community Payout</p>
+                    <strong id="globalPayout">0 AG</strong>
+                </div>
+                <div class="hero-stat">
+                    <p>Live Rate</p>
+                    <strong id="currentRate">0.00 AG/s</strong>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button id="startGameBtn" class="btn btn-primary">Start Playing</button>
+                <button id="tapBoostBtn" class="btn btn-secondary">Tap Boost</button>
+                <button id="pauseGameBtn" class="btn btn-ghost">Pause</button>
+            </div>
+            <p id="gameStatus" class="status-line">Game paused. Connect wallet to activate earning mode.</p>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="card reveal delay-2">
+                <div class="panel-head">
+                    <h3>Wallet</h3>
+                    <span class="wallet-pill">
+                        <span id="walletDot" class="dot offline"></span>
+                        <span id="walletStatusText">Offline</span>
+                    </span>
+                </div>
+                <div class="metric-list">
+                    <div class="metric-row">
+                        <span>Address</span>
+                        <strong id="walletAddress">Not connected</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Network</span>
+                        <strong id="walletChain">-</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Balance</span>
+                        <strong id="walletBalance">0.0000 ETH</strong>
+                    </div>
+                </div>
+                <button id="refreshWalletBtn" class="btn btn-ghost full">Refresh Wallet Data</button>
+            </article>
+
+            <article class="card reveal delay-3">
+                <div class="panel-head">
+                    <h3>Earnings</h3>
+                    <span class="panel-chip">Real Time</span>
+                </div>
+                <div class="earn-grid">
+                    <div>
+                        <p>Total Earned</p>
+                        <strong id="totalEarned" class="big-number">0.00 AG</strong>
+                    </div>
+                    <div>
+                        <p>Session Earned</p>
+                        <strong id="sessionEarned" class="big-number">0.00 AG</strong>
+                    </div>
+                </div>
+                <div class="metric-row">
+                    <span>Estimated Value</span>
+                    <strong id="usdEarned">$0.00</strong>
+                </div>
+                <div class="boost-wrap">
+                    <div class="metric-row">
+                        <span>Boost Meter</span>
+                        <strong id="boostLabel">Ready</strong>
+                    </div>
+                    <div class="meter">
+                        <span id="boostMeter"></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card reveal delay-4">
+                <div class="panel-head">
+                    <h3>Payout & Claim</h3>
+                    <span class="panel-chip">Wallet + Chain</span>
+                </div>
+                <div class="metric-list">
+                    <div class="metric-row">
+                        <span>Backend Pending</span>
+                        <strong id="backendPending">0.00 AG</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>On-Chain Pending</span>
+                        <strong id="onchainPending">0.00 AG</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Last Cashout Ticket</span>
+                        <strong id="claimTicketId">None</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Contract Status</span>
+                        <strong id="contractStatus">Disabled</strong>
+                    </div>
+                </div>
+                <div class="claim-actions">
+                    <button id="requestCashoutBtn" class="btn btn-secondary">Request Cashout</button>
+                    <button id="claimOnchainBtn" class="btn btn-primary">Claim On-Chain</button>
+                    <button id="refreshOnchainBtn" class="btn btn-ghost">Refresh On-Chain</button>
+                </div>
+                <p id="claimStatus" class="status-line">Connect wallet to load payout data.</p>
+            </article>
+
+            <article class="card reveal delay-5">
+                <div class="panel-head">
+                    <h3>Referral System</h3>
+                    <span class="panel-chip">Invite & Earn</span>
+                </div>
+                <div class="metric-list">
+                    <div class="metric-row">
+                        <span>Your Code</span>
+                        <strong id="referralCode">-</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Referred By</span>
+                        <strong id="referredBy">None</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Total Referrals</span>
+                        <strong id="totalReferrals">0</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Referral Rewards</span>
+                        <strong id="referralBonus">0.00 AG</strong>
+                    </div>
+                </div>
+                <label class="field-label" for="referralLink">Your Referral Link</label>
+                <div class="ref-link-row">
+                    <input id="referralLink" type="text" readonly>
+                    <button id="copyReferralBtn" class="btn btn-secondary">Copy</button>
+                </div>
+            </article>
+
+            <article class="card reveal delay-5">
+                <div class="panel-head">
+                    <h3>Live Activity</h3>
+                    <span class="panel-chip">Auto Feed</span>
+                </div>
+                <ul id="activityFeed" class="activity-feed">
+                    <li class="activity-item info">Waiting for activity...</li>
+                </ul>
+            </article>
+        </section>
+
+        <footer class="footer reveal delay-5">
+            <p>AG GAME real-time dashboard with backend API storage, referral tracking, and wallet claim flows.</p>
+            <p>Run `node server.js` and use a browser wallet (MetaMask) for full functionality.</p>
+        </footer>
+    </main>
+
+    <script src="contract-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
